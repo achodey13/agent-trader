@@ -267,6 +267,10 @@ class ExecutionEngine:
         total_filled = 0.0
 
         for i, level in enumerate(levels):
+            # Ignore corrupt recorded levels before applying price limits.
+            if not (0.0 <= level.price <= 1.0 and 0.0 < level.size < math.inf):
+                continue
+
             # Check limit price
             if order.limit_price is not None:
                 if order.side == Side.BUY and level.price > order.limit_price:
